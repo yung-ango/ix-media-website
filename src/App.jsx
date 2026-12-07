@@ -406,7 +406,7 @@ function ServicePreview({ s }) {
         <h3>How we launch {s.title}</h3>
         <p className="svc-intro">{s.intro}</p>
         <ol className="svc-steps">{s.steps.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ol>
-        <div className="svc-cta"><BookButton /><a className="btn btn-ghost" href="#free-report">Get a free ad report</a></div>
+        <div className="svc-cta"><BookButton /><a className="btn btn-ghost" href="#free-report">Free ad report</a></div>
       </div>
     </div>
   )
@@ -512,7 +512,7 @@ function Industries() {
         <div className="industry-panel win" data-file={`industry_${active.name === 'And more' ? 'your-industry' : slug(active.name)}`} key={active.name} ref={panel} aria-live="polite">
           <h3>{active.name === 'And more' ? 'Your industry' : active.name}</h3>
           <p>{active.pitch}</p>
-          <BookButton>Book a free call</BookButton>
+          <BookButton />
         </div>
       </div>
     </section>
@@ -829,9 +829,9 @@ export default function App() {
           </a>
           {/* Phones: links open as a dropdown; any tap on a link closes it */}
           <nav id="main-nav" className="nav-links" aria-label="Main" onClick={() => setMenuOpen(false)}>
+            <a href="#results">Results</a>
             <a href="#services">Services</a>
             <a href="#industries">Industries</a>
-            <a href="#results">Results</a>
             <a href="#faq">FAQ</a>
             <a href="#free-report">Free report</a>
             <a href="#contact">Contact</a>
@@ -884,7 +884,7 @@ export default function App() {
             </div>
           </div>
         </section>
-        <a className="hero-scroll" href="#services">See what we do</a>
+        <a className="hero-scroll" href="#results">See our results</a>
         </div>
 
         <section className="logos" aria-label="Clients we work with">
@@ -899,16 +899,6 @@ export default function App() {
             </ul>
           </div>
         </section>
-
-        <section id="services" className="section grid-bg">
-          <div className="container">
-            <p className="eyebrow">Services</p>
-            <h2>Everything you need to get found and get booked</h2>
-            <Services />
-          </div>
-        </section>
-
-        <Industries />
 
         <section id="results" className="section container">
           <p className="eyebrow">Results</p>
@@ -938,6 +928,16 @@ export default function App() {
 
           <Cases />
         </section>
+
+        <section id="services" className="section grid-bg">
+          <div className="container">
+            <p className="eyebrow">Services</p>
+            <h2>Everything you need to get found and get booked</h2>
+            <Services />
+          </div>
+        </section>
+
+        <Industries />
 
         <section id="process" className="section container grid-bg">
           <p className="eyebrow">Process</p>
@@ -1000,7 +1000,7 @@ export default function App() {
               <ul>
                 {withUs.map((t) => <li key={t}>{t}</li>)}
               </ul>
-              <BookButton>I'm ready to grow</BookButton>
+              <BookButton />
             </div>
           </div>
         </section>

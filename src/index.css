@@ -800,3 +800,100 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+
+/* ==== Brand refresh (2026-12-07): version A "Deep blue". Overrides the styles above. ==== */
+
+/* Shared by all three versions: strips the "AI template" tells, keeps every section and word.
+   Loaded after the site's own CSS, so it only overrides. */
+
+/* 1. No rainbow gradient text anywhere */
+.accent { background: none; -webkit-text-fill-color: currentColor; color: var(--orange); }
+.step-num, .svc-steps li::before { background: none; -webkit-text-fill-color: currentColor; color: var(--blue); }
+.hero-card-value { text-shadow: none; }
+
+/* 2. Section labels: sentence case, no letter-spacing */
+.eyebrow, .report-doc-tip strong, .case dt { text-transform: none; letter-spacing: 0; font-family: inherit; }
+.eyebrow { font-size: 1rem; font-weight: 600; }
+
+/* 3. No glowing shadows */
+.btn-primary, .btn-primary:hover, .icon, .industry[aria-pressed='true'] { box-shadow: none; }
+.hero-card { box-shadow: none; backdrop-filter: none; }
+
+/* 4. No graph-paper grid, no crop marks, no fake file-name bars */
+.grid-bg::before, .grid-bg .win::after { display: none; }
+.win::before, .proof-bar::before { display: none; }
+.win { padding-top: 32px; }
+.stat.win { padding-top: 34px; }
+.report-doc { padding-top: 30px; }
+.report-card { padding-top: 32px; }
+.faq { padding-top: 8px; }
+.proof-bar { display: none; }
+.hero-scroll, .report-doc-row span, .report-doc-eta, .footnote, .svc-label, .svc-note { font-family: inherit; }
+
+/* 5. Calmer motion: no lift-and-scale on every card */
+.stat:hover, .case:hover, .service:hover, .card-dark:hover, .compare-with:hover { transform: none; }
+
+/* New IX Media palette (2026-12-07). Remaps the site's colours; no orange anywhere.
+   Primary: #2f46ad #ffffff #1c2b7a #00d1ff. Accent neutrals: #0b0b0f #2a2a2a #e5e7eb. */
+:root {
+  --blue: #2f46ad; --blue-dark: #1c2b7a; --cyan: #00d1ff;
+  --orange: #00d1ff; /* the site uses --orange for its pop colour; cyan takes that role */
+  --ink: #0b0b0f; --night: #0b0b0f; --muted: #2a2a2a; --line: #e5e7eb;
+  /* The X mark: logo blue + cyan */
+  --x-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='16' y='-2' width='8' height='44' rx='4' fill='%232f46ad' transform='rotate(45 20 20)'/%3E%3Crect x='16' y='-2' width='8' height='44' rx='4' fill='%2300d1ff' transform='rotate(-45 20 20)'/%3E%3C/svg%3E");
+  --x-mark-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='16' y='-2' width='8' height='44' rx='4' fill='%23ffffff' transform='rotate(45 20 20)'/%3E%3Crect x='16' y='-2' width='8' height='44' rx='4' fill='%2300d1ff' transform='rotate(-45 20 20)'/%3E%3C/svg%3E");
+}
+body { color: var(--ink); }
+.lead, .step p, .card p, .faq details p { color: var(--muted); }
+
+/* Focus ring: blue on light, cyan on dark */
+:focus-visible { outline-color: var(--blue); }
+.nav :focus-visible, .hero-wrap :focus-visible, .band :focus-visible, .compare-with :focus-visible, .footer :focus-visible { outline-color: var(--cyan); }
+
+/* Cyan button, near-black text (high contrast) */
+.btn-primary { background: var(--cyan); color: var(--ink); }
+.btn-primary:hover { background: #33dbff; }
+
+/* Old orange shades that were typed in directly */
+.eyebrow { color: var(--blue); }
+.hero .eyebrow, .eyebrow-light, .case-detail, .report-doc-tip strong, .card-dark .icon { color: var(--cyan); }
+.icon { background: var(--blue); }
+.service .icon { background: #eaf0ff; color: var(--blue); }
+.report-doc-meter i { background: var(--cyan); }
+.step:first-child { border-top-color: var(--cyan); }
+.case:nth-child(3n) .case-detail { color: var(--ink); }
+
+/* Tagline, shown after the footer line */
+.footer-inner p::after { content: ' Innovation that counts.'; color: var(--cyan); font-weight: 600; }
+.case:nth-child(3n+1) .case-detail { color: #fff; }
+
+/* Version A, "Deep blue": dark hero in the brand's deep blue #1c2b7a, a huge X behind it,
+   and the 70× block in cyan. */
+.nav { background: var(--blue-dark); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom-color: rgb(255 255 255 / .12); }
+.nav-links a { color: #dfe4ff; }
+.hero-wrap { background: var(--blue-dark); position: relative; isolation: isolate; }
+.hero-wrap::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  width: 760px; height: 760px; right: -170px; top: 50%; translate: 0 -46%;
+  background: var(--x-mark-dark) center / contain no-repeat; opacity: .14;
+}
+.hero .lead { color: #dfe4ff; }
+.accent { color: var(--cyan); }
+.hero-card { background: var(--cyan); color: var(--ink); border: 0; border-radius: 24px; }
+.hero-card-value { color: var(--ink); }
+.hero-card-row { border-top-color: rgb(11 11 15 / .2); }
+
+.band, .compare-with { background: var(--blue-dark); box-shadow: none; }
+.card-dark { background: rgb(255 255 255 / .07); backdrop-filter: none; }
+
+.service, .compare-without, .industry-panel, .faq, .report-card { box-shadow: none; border: 1px solid var(--line); }
+.service { text-align: left; }
+.service:hover { box-shadow: none; border-color: var(--blue); }
+.stat, .case, .report-doc { box-shadow: none; }
+.footer { background: var(--ink); }
+
+@media (max-width: 860px) { .hero-wrap::before { width: 420px; height: 420px; right: -160px; top: 30%; } }
+/* Keep text light inside the dark band (the general muted-text rule above would make it dark) */
+.band .lead { color: #dfe4ff; }
+.card-dark p { color: rgb(255 255 255 / .8); }
