@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IX Media · Final demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="film.css">
+<style>
+
+:root { --bg: #fbfaf7; --body: 'Rubik', system-ui, sans-serif; --head: 'Rubik', system-ui, sans-serif; --hand: 'Caveat', cursive; }
+/* tape on everything pinned to the board */
+.proof .paper::before, .case::before, .shot::before, .note.second::before, .ind-note::before, .clip::before, .fit .without::before {
+  content: ''; position: absolute; top: -14px; left: 50%; translate: -50% 0; rotate: -3deg; width: 96px; height: 28px;
+  background: rgb(229 231 235 / .8); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+.note b { font-weight: 600; }
+.beat-stat { padding: 18px 24px; }
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="content.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="film.js"></script>
+</body>
+</html>
