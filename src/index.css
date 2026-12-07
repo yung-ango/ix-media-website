@@ -14,7 +14,7 @@
   --x-mark-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='16' y='-2' width='8' height='44' rx='4' fill='%23fff' transform='rotate(45 20 20)'/%3E%3Crect x='16' y='-2' width='8' height='44' rx='4' fill='%23fff' transform='rotate(-45 20 20)'/%3E%3C/svg%3E");
   --win-ctrl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 8' fill='none' stroke='%23b5b9c9' stroke-width='1.5'%3E%3Cpath d='M0 7h7M27 1l6 6M33 1l-6 6'/%3E%3Crect x='13.75' y='.75' width='6.5' height='6.5'/%3E%3C/svg%3E");
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --font-head: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --font-head: 'Geologica', 'Inter', system-ui, sans-serif;
   --grad-cool: linear-gradient(135deg, #2f46ad, #7c5cff);
   --grad-warm: linear-gradient(135deg, #ff7a1a, #ff3d77);
   /* Dark "dimmed" sections: navy-black with soft blue and orange light */
@@ -277,6 +277,12 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   content: 'Loading calendar…'; position: absolute; inset: 0; z-index: -1;
   display: grid; place-items: center; color: var(--muted); font-weight: 600;
 }
+.calendar-gate {
+  display: grid; place-items: center; align-content: center; gap: 14px; min-height: 260px; margin-top: 32px; padding: 32px 20px;
+  background: var(--tint); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.form-note { margin: 0; font-size: .85rem; color: var(--muted); }
+.calendar-gate .btn { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .book-fallback { margin-top: 16px; font-size: .9rem; color: var(--muted); }
 .book-fallback a { color: var(--blue); font-weight: 600; }
 
@@ -699,7 +705,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .svc-steps li:first-child { border-top: 0; }
 .svc-steps li::before {
   counter-increment: s; content: counter(s, decimal-leading-zero); grid-row: span 2; padding-top: 2px;
-  font: 800 1.5rem/1 var(--font-heading, 'Bricolage Grotesque'), sans-serif;
+  font: 800 1.5rem/1 var(--font-heading, 'Geologica'), sans-serif;
   background: linear-gradient(135deg, var(--blue), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .svc-steps span { color: var(--muted); font-size: .93rem; }
@@ -728,13 +734,13 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .svc-ad-head small, .svc-ig-top small { font-size: .68rem; color: var(--muted); }
 .svc-stage .svc-ad-copy { font-size: .75rem; padding: 0 10px 8px; }
 .svc-ad-img { display: grid; place-items: center; aspect-ratio: 1; padding: 18px; text-align: center; color: #fff; background: linear-gradient(135deg, var(--blue), #6c7fe0 55%, var(--orange)); }
-.svc-ad-img strong { font: 800 1.45rem/1.05 'Bricolage Grotesque', sans-serif; letter-spacing: -.03em; }
+.svc-ad-img strong { font: 800 1.45rem/1.05 'Geologica', sans-serif; letter-spacing: -.03em; }
 .svc-ad-img em { display: block; margin-top: 8px; font-size: .75rem; font-style: normal; opacity: .9; }
 .svc-ad-cta { display: flex; align-items: center; justify-content: space-between; padding: 10px; background: #f2f3f7; font-size: .72rem; }
 .svc-ad-cta span { background: var(--blue); color: #fff; font-weight: 700; padding: 6px 10px; border-radius: 6px; }
 /* TikTok video */
 .svc-tt { position: relative; width: 200px; aspect-ratio: 9 / 16; overflow: hidden; color: #fff; background: linear-gradient(180deg, #1b2350, var(--ink)); border: 7px solid var(--ink); border-radius: 26px; box-shadow: 0 24px 50px rgb(11 16 38 / .25); }
-.svc-stage .svc-tt-hook { position: absolute; top: 18%; left: 10px; right: 10px; text-align: center; font: 800 1.15rem/1.1 'Bricolage Grotesque', sans-serif; }
+.svc-stage .svc-tt-hook { position: absolute; top: 18%; left: 10px; right: 10px; text-align: center; font: 800 1.15rem/1.1 'Geologica', sans-serif; }
 .svc-tt-hook mark { background: var(--orange); color: var(--ink); padding: 0 4px; border-radius: 4px; }
 .svc-stage .svc-tt-cap { position: absolute; left: 10px; right: 44px; bottom: 56px; font-size: .68rem; }
 .svc-tt-rail { position: absolute; right: 8px; bottom: 60px; display: grid; gap: 12px; }
@@ -768,7 +774,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .svc-lp-bar { display: flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; background: var(--tint); border-bottom: 1px solid var(--line); }
 .svc-lp-bar i { width: 6px; height: 6px; border-radius: 50%; background: #ccd0de; }
 .svc-lp-hero { padding: 18px 16px; background: linear-gradient(135deg, #eef0fb, #fff4ea); }
-.svc-lp-hero strong { display: block; font: 800 1.1rem/1.1 'Bricolage Grotesque', sans-serif; }
+.svc-lp-hero strong { display: block; font: 800 1.1rem/1.1 'Geologica', sans-serif; }
 .svc-lp-hero small { display: block; margin: 6px 0 10px; font-size: .7rem; color: var(--muted); }
 .svc-lp-hero span { display: inline-block; padding: 7px 12px; border-radius: 99px; background: var(--orange); font-size: .7rem; font-weight: 700; }
 .svc-lp-rows { display: grid; gap: 6px; padding: 12px 16px; }
@@ -897,3 +903,41 @@ body { color: var(--ink); }
 /* Keep text light inside the dark band (the general muted-text rule above would make it dark) */
 .band .lead { color: #dfe4ff; }
 .card-dark p { color: rgb(255 255 255 / .8); }
+
+/* Language switch (EN/BG) */
+.lang-btn {
+  height: 44px; min-width: 44px; padding: 0 10px; cursor: pointer;
+  border: 1px solid rgb(255 255 255 / .2); border-radius: 12px; background: transparent;
+  color: #fff; font: 700 .85rem/1 inherit; font-family: inherit;
+}
+.lang-btn:hover { border-color: #fff; }
+
+.form-note a { color: var(--blue); font-weight: 600; }
+
+/* Privacy policy dialog */
+.policy {
+  width: min(760px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 0;
+  border: 0; border-radius: var(--radius); color: var(--ink); overflow: auto;
+}
+.policy::backdrop { background: rgb(11 11 15 / .6); }
+.policy-body { padding: 48px 48px 40px; }
+.policy-body h2 { font-size: 2rem; margin-bottom: 4px; }
+.policy-body h3 { font-size: 1.1rem; margin: 28px 0 8px; }
+.policy-body p, .policy-body li { color: var(--muted); line-height: 1.6; }
+.policy-body ul { padding-left: 20px; list-style: disc; }
+.policy-body li + li { margin-top: 8px; }
+.policy-body a { color: var(--blue); }
+.policy-date { font-size: .9rem; }
+.policy-close {
+  position: sticky; top: 12px; float: right; margin: 12px 12px 0 0; width: 40px; height: 40px;
+  border: 1px solid var(--line); border-radius: 50%; background: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--ink);
+}
+@media (max-width: 600px) { .policy-body { padding: 32px 22px 28px; } }
+
+/* Keep the logo full size; short CTA label on phones */
+.nav-inner > a { flex-shrink: 0; }
+.cta-short { display: none; }
+@media (max-width: 480px) { .cta-long { display: none; } .cta-short { display: inline; } }
+
+/* Headlines keep the standard Cyrillic letter shapes (the ones approved), not the Bulgarian alternates */
+:lang(bg) h1, :lang(bg) h2, :lang(bg) h3 { font-feature-settings: 'locl' 0; }
