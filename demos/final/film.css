@@ -290,3 +290,18 @@ svg.draw path, .route .path path { stroke-dashoffset: 0; }
 .still .stack-card { grid-area: auto; }
 .still .wipe, .still .chapters { display: none; }
 .still .float-cta, .still .journey { opacity: 1; pointer-events: auto; }
+
+/* language switch, next to the main button (alone on phones) */
+.nav-end { display: flex; align-items: center; gap: 12px; }
+.lang-btn { display: inline-grid; place-items: center; height: 42px; min-width: 44px; padding: 0 10px; border: 1px solid var(--hair); border-radius: 10px; color: var(--soft); font-weight: 500; font-size: .9rem; text-decoration: none; }
+.lang-btn:hover { color: var(--blue); border-color: currentColor; }
+@media (max-width: 900px) { .lang-btn { height: 38px; } }
+
+/* Bulgarian words run longer: a smaller hero headline, and the short button label on phones */
+.cta-short { display: none; }
+:lang(bg) .hero-l h1 { font-size: clamp(2.6rem, 5.2vw, 4.6rem); }
+@media (max-width: 900px) {
+  :lang(bg) .hero-l h1 { font-size: clamp(2.1rem, 9.4vw, 3rem); }
+  .float-cta .cta-long { display: none; }
+  .float-cta .cta-short { display: inline; }
+}

@@ -1,7 +1,11 @@
 // "Follow one ad" as one film, played in stops. One scroll, swipe or arrow key plays the film
 // to the next stop, however hard you scroll. The chapter box jumps straight to any stop.
 // With reduced motion (or no GSAP) it is a normal, still page.
-const { hero, results: R } = C
+const { hero, results: R, ui: U } = C
+const other = C.lang === 'bg' ? 'en' : 'bg'
+document.documentElement.lang = C.lang
+if (C.lang === 'bg') document.title = 'IX Media | Маркетинг за бизнеси с услуги'
+const navIds = ['results', 'services', 'industries', 'free-report', 'faq', 'contact']
 const logo = 'logos/ixmedia-wordmark.svg'
 const kick = (t) => `<p class="kicker">${H.x('var(--x1)', 'var(--x2)', 6)}<span>${t}</span></p>`
 const count = (v) => {
@@ -15,9 +19,9 @@ const caret = '<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d
 
 document.getElementById('app').innerHTML = `
 <nav class="nav"><div class="wrap">
-  <a href="#top"><img src="${logo}" alt="IX Media"></a>
-  <ul>${C.nav.map((n) => `<li><a href="#${n.toLowerCase().replace(/ /g, '-')}">${n}</a></li>`).join('')}</ul>
-  <a class="btn btn-main" href="#book" data-book>${C.cta}</a>
+  <a href="#top" aria-label="${U.home}"><img src="${logo}" alt="IX Media"></a>
+  <ul>${C.nav.map((n, i) => `<li><a href="#${navIds[i]}">${n}</a></li>`).join('')}</ul>
+  <div class="nav-end"><a class="lang-btn" href="?lang=${other}" lang="${other}" aria-label="${U.langName}">${other.toUpperCase()}</a><a class="btn btn-main" href="#book" data-book>${C.cta}</a></div>
 </div>
 <ol class="journey" aria-hidden="true">${[...C.funnel, C.book.eyebrow].map((f) => `<li>${f}</li>`).join('')}</ol>
 </nav>
@@ -50,23 +54,23 @@ document.getElementById('app').innerHTML = `
       <div class="post"><i></i><i></i><i></i></div>
       <div class="post"><i></i><i></i><i></i></div>
       <article class="ad">
-        <div class="ad-head"><i></i><div><b>Your business</b><small>Sponsored</small></div></div>
-        <p class="ad-copy">Booked out next week? Grab one of 10 spots for a free first visit.</p>
-        <div class="ad-img"><strong>Your first visit is on us</strong><em>Only 10 spots this month</em></div>
-        <div class="ad-cta"><small>yourbusiness.com</small><span>Book now</span><i class="tap"></i></div>
+        <div class="ad-head"><i></i><div><b>${U.ad.who}</b><small>${U.ad.sponsored}</small></div></div>
+        <p class="ad-copy">${U.ad.copy}</p>
+        <div class="ad-img"><strong>${U.ad.offer}</strong><em>${U.ad.spots}</em></div>
+        <div class="ad-cta"><small>yourbusiness.com</small><span>${U.ad.book}</span><i class="tap"></i></div>
       </article>
       <div class="post"><i></i><i></i><i></i></div>
     </div>
     <div class="lp">
       <p class="url">yourbusiness.com/?utm_source=meta&amp;utm_campaign=first-visit</p>
-      <div class="lp-hero"><strong>Your first visit is on us</strong><em>Only 10 spots this month</em><span>Call now</span></div>
+      <div class="lp-hero"><strong>${U.ad.offer}</strong><em>${U.ad.spots}</em><span>${U.ad.call}</span></div>
       <div class="lp-rows"><i></i><i></i><i></i></div>
     </div>
     <div class="call">
-      <p class="call-who"><small>Incoming call</small><b>New client</b><span>via yourbusiness.com</span></p>
+      <p class="call-who"><small>${U.ad.incoming}</small><b>${U.ad.client}</b><span>${U.ad.via}</span></p>
       <div class="call-btns"><i class="no"></i><i class="yes"></i></div>
     </div>
-    <div class="booked"><div class="ok">${H.tick}</div><b>Book now</b><span>Your first visit is on us</span></div>
+    <div class="booked"><div class="ok">${H.tick}</div><b>${U.ad.book}</b><span>${U.ad.offer}</span></div>
     <div class="screen-proof"><img src="proof/roas.png" alt=""></div>
   </div></div></div>
 
@@ -74,7 +78,7 @@ document.getElementById('app').innerHTML = `
     ${kick(R.eyebrow)}
     <h2>${R.h2}</h2>
     <div class="proof-board">
-      <figure class="paper shot"><img src="proof/roas.png" alt="Ads Manager: up to 70× return on ad spend"><svg class="draw" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 18C70 2 165 6 188 38c16 26-36 52-100 54C30 94 4 74 12 46 18 26 52 12 96 10"/></svg></figure>
+      <figure class="paper shot"><img src="proof/roas.png" alt="${U.shot}: ${C.proof[0][1]}"><svg class="draw" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 18C70 2 165 6 188 38c16 26-36 52-100 54C30 94 4 74 12 46 18 26 52 12 96 10"/></svg></figure>
       <div class="note big">${count(C.stats[0][0])}<span>${C.stats[0][1]}</span></div>
       <div class="note second">${count(C.stats[3][0])}<span>${C.stats[3][1]}</span></div>
       <p class="hand scribble">${R.proofTitle.toLowerCase()}</p>
@@ -87,7 +91,7 @@ document.getElementById('app').innerHTML = `
   <div class="reel-title">${kick(R.proofTitle)}<h2>${R.foot.replace('.', '')}</h2></div>
   <div class="proof-col">${C.proof.slice(1).map(([s, c]) => `<figure class="reel-item proof-item"><div class="paper"><img src="proof/${s}.png" alt="${c}"></div><figcaption class="hand">${c}</figcaption></figure>`).join('')}</div>
   <div class="case-set"><div class="reel-title">${kick(R.casesTitle)}</div>
-  ${C.cases.map((c) => `<article class="reel-item paper case"><p class="who hand">${c.who}</p><h3>${c.result}</h3><p class="detail">${c.detail}</p><dl><dt>The problem</dt><dd>${c.problem}</dd><dt>What we did</dt><dd>${c.did}</dd></dl></article>`).join('')}</div>
+  ${C.cases.map((c) => `<article class="reel-item paper case"><p class="who hand">${c.who}</p><h3>${c.result}</h3><p class="detail">${c.detail}</p><dl><dt>${U.problem}</dt><dd>${c.problem}</dd><dt>${U.did}</dt><dd>${c.did}</dd></dl></article>`).join('')}</div>
 </div></section>
 
 <section class="scene stack" id="services"><div class="in wrap stack-grid">
@@ -126,24 +130,24 @@ document.getElementById('app').innerHTML = `
     <div class="q-bar" aria-hidden="true"><i></i></div>
     <p class="step q-count"></p>
     <div class="q-body"></div>
-    <button type="button" class="q-back">← Back</button>
+    <button type="button" class="q-back">${U.q.back}</button>
     <input type="file" id="q-file" name="attachment" accept="image/png,image/jpeg,image/webp,.csv,text/csv" hidden>
     <input type="hidden" name="_subject" value="Free ad report request">
     <input type="hidden" name="_next">
     <input type="hidden" name="_captcha" value="false">
     <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="Language" value="English">
+    <input type="hidden" name="Language" value="${C.lang === 'bg' ? 'Bulgarian' : 'English'}">
     <input type="hidden" name="Past results">
-    ${C.quiz.filter((x) => !x.upload).map((x) => `<input type="hidden" name="${x.title}" data-answer="${x.id}">`).join('')}
+    ${C.quizEn.filter((x) => !x.upload).map((x) => `<input type="hidden" name="${x.title}" data-answer="${x.id}">`).join('')}
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   </form>
   <div class="doc" aria-live="polite">
-    <h3>Your ad report</h3>
-    <p class="doc-sub">Prepared by IX Media · free, no obligation</p>
-    <dl class="doc-rows">${[['business', 'business'], ['problem', 'main problem'], ['ads', 'running ads'], ['budget', 'budget']].map(([id, l]) => `<div><dt>${l}</dt><dd data-doc="${id}">waiting…</dd></div>`).join('')}</dl>
+    <h3>${U.doc.title}</h3>
+    <p class="doc-sub">${U.doc.sub}</p>
+    <dl class="doc-rows">${['business', 'problem', 'ads', 'budget'].map((id, i) => `<div><dt>${U.doc.rows[i]}</dt><dd data-doc="${id}">${U.doc.waiting}</dd></div>`).join('')}</dl>
     <ul class="doc-checks"></ul>
-    <div class="doc-tip" hidden><strong>Quick win you can do today</strong><p></p></div>
-    <p class="doc-eta"><span>report ready</span><span class="doc-pct">0%</span></p>
+    <div class="doc-tip" hidden><strong>${U.doc.tip}</strong><p></p></div>
+    <p class="doc-eta"><span>${U.doc.ready}</span><span class="doc-pct">0%</span></p>
     <div class="doc-meter" aria-hidden="true"><i></i></div>
   </div>
 </div></section>
@@ -156,29 +160,31 @@ document.getElementById('app').innerHTML = `
 <section class="scene book" id="book"><div class="in wrap">
   ${kick(C.book.eyebrow)}<h2>${C.book.h2}</h2><p class="lead">${C.book.lead}</p>
   <button type="button" class="btn btn-main" data-cal>${C.book.btn}</button>
-  <p class="book-fallback">Calendar not loading? <a href="${CALENDLY}" target="_blank" rel="noreferrer">Open it on Calendly</a>.</p>
+  <p class="book-fallback">${U.calFail} <a href="${CALENDLY}" target="_blank" rel="noreferrer">${U.calOpen}</a>.</p>
 </div></section>
 
 <section class="scene" id="contact"><div class="in">
   <div class="wrap contact">
     <div>${kick(C.contact.eyebrow)}<h2>${C.contact.h2}</h2><p class="lead">${C.contact.lead}</p></div>
-    <div><a class="big" href="mailto:${C.contact.email}">${C.contact.email}</a><a class="big" href="#">${C.contact.ig}</a></div>
+    <div><a class="big" href="mailto:${C.contact.email}">${C.contact.email}</a><a class="big" href="https://www.instagram.com/innovatex_media/" target="_blank" rel="noreferrer">${C.contact.ig}</a></div>
   </div>
   <footer><div class="wrap"><img src="${logo}" alt="IX Media"><span>${C.footer}</span></div></footer>
 </div></section>
 </main>
 
-<nav class="chapters" aria-label="Chapters">
+<nav class="chapters" aria-label="${U.chapters.label}">
   <ol class="ch-list" id="ch-list" hidden></ol>
   <div class="ch-box">
     <button type="button" class="ch-now" aria-expanded="false" aria-controls="ch-list"><span class="ch-n hand"></span><span class="ch-name"></span>${caret}</button>
-    <span class="ch-steps"><button type="button" data-dir="-1" aria-label="Previous">${caret}</button><button type="button" data-dir="1" aria-label="Next">${caret}</button></span>
+    <span class="ch-steps"><button type="button" data-dir="-1" aria-label="${U.chapters.prev}">${caret}</button><button type="button" data-dir="1" aria-label="${U.chapters.next}">${caret}</button></span>
     <i class="ch-prog"><i></i></i>
   </div>
 </nav>
-<a class="float-cta btn btn-main" href="#book" data-book>${C.cta}</a>`
+<a class="float-cta btn btn-main" href="#book" data-book><span class="cta-long">${C.cta}</span><span class="cta-short">${C.ctaShort}</span></a>`
 
 wire()
+// remember a language picked with the BG/EN button, as the live site does
+document.querySelector('.lang-btn').addEventListener('click', () => { try { localStorage.setItem('lang', other) } catch { /* still switches */ } })
 
 // Calendly sets its own cookies, so it loads only when someone asks to book. It opens as a popup
 // over the film, so the calendar never fights with the swipes.
@@ -250,7 +256,7 @@ function build() {
     gsap.set('.wipe', { autoAlpha: 0 })
     film(); reel(); services(); industries(); process(); fit(); report()
     let from = q('#free-report')
-    ;[['faq', 'FAQ'], ['book', 'Book a call'], ['contact', 'Contact']].forEach(([id, name]) => {
+    ;[['faq', U.chapters.faq], ['book', U.chapters.book], ['contact', U.chapters.contact]].forEach(([id, name]) => {
       const sc = q('#' + id)
       stop(id, scene(from, sc, tl.duration()), sc, name, id)
       from = sc
@@ -296,7 +302,7 @@ function film() {
   gsap.set('.proof-board .note', { autoAlpha: 0, scale: 1.6, rotate: 14 })
   gsap.set('.proof-l .kicker, .proof-l h2, .scribble, .proof-l .foot', { autoAlpha: 0, y: 40 })
   gsap.set('.draw path', { strokeDashoffset: 1 })
-  stop('hero', 0, sc, 'Start', 'top')
+  stop('hero', 0, sc, U.chapters.start, 'top')
 
   // the hero slides away as the phone flies in and the ad scrolls into view
   const ad = q('.ad')
@@ -319,7 +325,7 @@ function film() {
     if (i === 2) tl.to('.call', { yPercent: 0, duration: .6, ease: 'power3.out' }, at + .1).fromTo('.phone', { x: 0 }, { keyframes: { x: [0, -8, 8, -6, 6, -3, 0] }, duration: .5, ease: 'none', immediateRender: false }, at + .5)
     if (i === 3) tl.to('.booked', { yPercent: 0, duration: .6, ease: 'power3.out' }, at + .1)
     at = i ? at + 1.1 : 1.5
-    stop(names[i], at, sc, i ? null : 'Follow one ad')
+    stop(names[i], at, sc, i ? null : U.chapters.follow)
   })
 
   // zoom through the phone into the real dashboard
@@ -337,7 +343,7 @@ function film() {
     .to('.proof-board .shot', { autoAlpha: 1, scale: 1, duration: .7, ease: 'power3.out' }, at + .9)
     .to('.proof-l .kicker, .proof-l h2', { autoAlpha: 1, y: 0, stagger: .1, duration: .5, ease: 'power3.out' }, at + 1.05)
   at += 1.8
-  stop('proof', at, sc, 'Proof', 'results')
+  stop('proof', at, sc, U.chapters.proof, 'results')
 
   // the proof gets circled and stamped
   tl.to('.draw path', { strokeDashoffset: 0, duration: .6, ease: 'none' }, at)
@@ -355,7 +361,7 @@ function reel() {
   const sc = q('#proof'), track = q('.reel-track'), items = mobile() ? qa('.reel-title, .reel-item', track) : [...track.children]
   let at = scene(q('#results'), sc, tl.duration())
   tl.from(items.slice(0, 3), { y: 120, rotate: (i) => (i % 2 ? -8 : 8), autoAlpha: 0, stagger: .1, duration: .7, ease: 'power3.out' }, at - .7)
-  stop('reel', at, sc, 'Client results', 'proof')
+  stop('reel', at, sc, U.chapters.clients, 'proof')
   const max = track.scrollWidth - innerWidth
   let last = 0
   items.forEach((el, i) => {
@@ -374,7 +380,7 @@ function services() {
   gsap.set(cards.slice(1), { yPercent: 140, rotate: (i) => (i % 2 ? 6 : -6), autoAlpha: 0 })
   let at = scene(q('#proof'), sc, tl.duration())
   tl.from(cards[0], { yPercent: 50, rotate: -5, autoAlpha: 0, duration: .7, ease: 'power3.out' }, at - .6)
-  stop('services', at, sc, 'Services', 'services')
+  stop('services', at, sc, U.chapters.services, 'services')
   cards.slice(1).forEach((c, i) => {
     tl.to(c, { yPercent: 0, rotate: i % 2 ? 1.5 : -1.5, autoAlpha: 1, duration: .9, ease: 'power3.out' }, at)
       .to(cards[i], { scale: .94, yPercent: -5, duration: .9 }, at)
@@ -385,7 +391,7 @@ function services() {
 
 function industries() {
   const sc = q('#industries')
-  stop('industries', scene(q('#services'), sc, tl.duration(), ', .ind-words button, .ind-note') + .3, sc, 'Industries', 'industries')
+  stop('industries', scene(q('#services'), sc, tl.duration(), ', .ind-words button, .ind-note') + .3, sc, U.chapters.industries, 'industries')
 }
 
 // the route draws itself, stop by stop
@@ -399,7 +405,7 @@ function process() {
   steps.forEach((s, i) => tl
     .to(s, { autoAlpha: 1, y: 0, duration: .5, ease: 'power3.out' }, at + i * .25)
     .to(s.querySelector('.stop'), { scale: 1, rotate: 0, duration: .45, ease: 'back.out(2)' }, at + i * .25))
-  stop('process', at + 1.3, sc, 'How we work', 'process')
+  stop('process', at + 1.3, sc, U.chapters.process, 'process')
 }
 
 // "without" gets crossed out, "with" gets ticked. On phones the two cards are a stack: two stops.
@@ -412,7 +418,7 @@ function fit() {
   if (m) {
     gsap.set('.fit .with', { yPercent: 40, rotate: 5, autoAlpha: 0 })
     at += 1.3
-    stop('fit', at, sc, 'Are we a fit?', 'fit')
+    stop('fit', at, sc, U.chapters.fit, 'fit')
     tl.to('.fit .with', { yPercent: 0, rotate: 1, autoAlpha: 1, duration: .8, ease: 'power3.out' }, at)
       .to('.fit .without', { scale: .94, autoAlpha: .4, duration: .8 }, at)
     at += .5
@@ -420,7 +426,7 @@ function fit() {
   withs.forEach((w, i) => tl.to(w, { autoAlpha: 1, x: 0, duration: .4, ease: 'power3.out' }, at + .2 + i * .2))
   at += 1.4
   if (m) stop('fit2', at, sc)
-  else stop('fit', at, sc, 'Are we a fit?', 'fit')
+  else stop('fit', at, sc, U.chapters.fit, 'fit')
 }
 
 // the button floods the screen and the free report is underneath
@@ -435,7 +441,7 @@ function report() {
     .set(from, { autoAlpha: 0 }, at + 1)
     .set('.wipe', { autoAlpha: 0 }, at + 1.05)
   tl.from(qa('.kicker, h2 .w, .lead, .quiz, .doc', sc), { y: 40, autoAlpha: 0, stagger: .04, duration: .55, ease: 'power3.out' }, at + 1)
-  stop('report', at + 1.9, sc, 'Free ad report', 'free-report')
+  stop('report', at + 1.9, sc, U.chapters.report, 'free-report')
 }
 
 // scenes taller than the screen scroll inside; the film moves on at their ends
@@ -540,8 +546,10 @@ function input() {
     if (k === ' ' && e.target.closest('button, summary, a')) return
     const dir = ['ArrowDown', 'PageDown'].includes(k) || (k === ' ' && !e.shiftKey) ? 1 : ['ArrowUp', 'PageUp'].includes(k) || k === ' ' ? -1 : 0
     const s = tall()
-    if (!dir || (s && !atEdge(s, dir))) return
+    if (!dir) return
     e.preventDefault()
+    // the page itself never scrolls, so a scene taller than the screen is scrolled here
+    if (s && !atEdge(s, dir)) return s.scrollBy({ top: dir * s.clientHeight * .8, behavior: 'smooth' })
     if (!busy && !e.repeat) go(cur + dir)
   })
 
@@ -570,34 +578,36 @@ function quiz() {
   if (done) Q.forEach((x) => { const o = x.options?.[back.get(x.id)]; if (o) ans[x.id] = o })
   const steps = () => Q.filter((x) => !x.upload || ans.ads?.running)
   const text = (a) => a.text ?? a.l
+  // the English label of the same answer, for the email we receive
+  const english = (id, a) => { const x = Q.find((y) => y.id === id); return C.quizEn.find((y) => y.id === id).options[x.options.indexOf(a)].l }
   const esc = (s) => s.replace(/[&<>"]/g, (c) => `&${{ '&': 'amp', '<': 'lt', '>': 'gt', '"': 'quot' }[c]};`)
 
   function render(dir = 0) {
     const s = steps(), total = s.length + 1, x = s[step]
     q('.q-bar i').style.width = `${done ? 100 : (step / total) * 100}%`
-    q('.q-count').textContent = done ? '' : `Question ${step + 1} of ${total}`
+    q('.q-count').textContent = done ? '' : U.q.of(step + 1, total)
     q('.q-back').hidden = done || step === 0
     if (done) {
-      body.innerHTML = `<h3 tabindex="-1">Thanks! Your report is on its way</h3><p class="q-sub">We'll send it within 48 hours. ${ans.ads?.running ? "We'll ask for view-only access to your ad account so we can look inside." : "We'll start with your website, social profiles and competitors' ads."}</p><a class="btn btn-main" href="#book" data-book>Can't wait? Book a free call</a>`
+      body.innerHTML = `<h3 tabindex="-1">${U.q.thanks}</h3><p class="q-sub">${U.q.within} ${ans.ads?.running ? U.q.access : U.q.start}</p><a class="btn btn-main" href="#book" data-book>${U.q.wait}</a>`
     } else if (x?.upload) {
       const f = file.files[0]
       body.innerHTML = `<h3 tabindex="-1">${x.title}</h3>
-        <p class="q-sub">A screenshot from Ads Manager works best. A CSV export works too.</p>
-        <label class="q-drop" for="q-file"><b>${f ? 'Choose a different file' : 'Add a screenshot or CSV'}</b><span>${f ? esc(f.name) + ` · ${Math.ceil(f.size / 1e3)} KB` : 'PNG, JPG or CSV, up to 10 MB'}</span></label>
-        ${f && f.type.startsWith('image/') ? `<img class="q-peek" src="${URL.createObjectURL(f)}" alt="Your uploaded screenshot">` : ''}
+        <p class="q-sub">${U.q.upSub}</p>
+        <label class="q-drop" for="q-file"><b>${f ? U.q.upAgain : U.q.upAdd}</b><span>${f ? esc(f.name) + ` · ${Math.ceil(f.size / 1e3)} KB` : U.q.upKinds}</span></label>
+        ${f && f.type.startsWith('image/') ? `<img class="q-peek" src="${URL.createObjectURL(f)}" alt="${U.q.upAlt}">` : ''}
         ${error ? `<p class="q-error" role="alert">${error}</p>` : ''}
-        <div class="q-actions"><button type="button" class="btn btn-main" data-next ${f ? '' : 'disabled'}>Next →</button><button type="button" class="q-skip" data-skip>Skip, I'll show you on the call</button></div>`
+        <div class="q-actions"><button type="button" class="btn btn-main" data-next ${f ? '' : 'disabled'}>${U.q.next}</button><button type="button" class="q-skip" data-skip>${U.q.skip}</button></div>`
     } else if (x) {
       body.innerHTML = `<h3 tabindex="-1">${x.title}</h3>
         <div class="opts">${x.options.map((o, i) => `<button type="button" data-i="${i}" aria-pressed="${typing ? !!o.other : ans[x.id]?.l === o.l}"><span class="box">${H.tick}</span>${o.l}</button>`).join('')}</div>
-        ${typing ? `<div class="q-other"><label for="q-other">Tell us in your own words</label><div><input id="q-other" maxlength="200" placeholder="Type your answer…" value="${esc(ans[x.id]?.text ?? '')}"><button type="button" class="btn btn-main" data-other>Next →</button></div></div>` : ''}`
+        ${typing ? `<div class="q-other"><label for="q-other">${U.q.own}</label><div><input id="q-other" maxlength="200" placeholder="${U.q.ownPh}" value="${esc(ans[x.id]?.text ?? '')}"><button type="button" class="btn btn-main" data-other>${U.q.next}</button></div></div>` : ''}`
     } else {
-      body.innerHTML = `<h3 tabindex="-1">Where should we send your report?</h3>
-        <label class="q-field">Your name<input name="name" required autocomplete="name"></label>
-        <label class="q-field">Email or phone<input name="contact" required autocomplete="email"></label>
-        <label class="q-field">Website or Instagram <span>(optional)</span><input name="link" placeholder="e.g. instagram.com/yourbusiness"></label>
-        <p class="q-note">We use these details only to prepare and send your report.</p>
-        <button class="btn btn-main" type="submit">Get my free report</button>`
+      body.innerHTML = `<h3 tabindex="-1">${U.q.where}</h3>
+        <label class="q-field">${U.q.name}<input name="name" required autocomplete="name"></label>
+        <label class="q-field">${U.q.contact}<input name="contact" required autocomplete="email"></label>
+        <label class="q-field">${U.q.link} <span>${U.q.optional}</span><input name="link" placeholder="${U.q.linkPh}"></label>
+        <p class="q-note">${U.q.note}</p>
+        <button class="btn btn-main" type="submit">${U.q.send}</button>`
     }
     if (typing) body.querySelector('#q-other').focus({ preventScroll: true })
     else if (dir) body.querySelector('h3').focus({ preventScroll: true })
@@ -606,18 +616,16 @@ function quiz() {
     // the report preview fills in with every answer
     doc.querySelectorAll('[data-doc]').forEach((dd) => {
       const a = ans[dd.dataset.doc]
-      dd.textContent = a ? text(a) : 'waiting…'
+      dd.textContent = a ? text(a) : U.doc.waiting
       dd.classList.toggle('empty', !a)
     })
-    const checks = !ans.ads ? ["We'll list what we check once you answer."] : ans.ads.running
-      ? ['Your ad account (view access only)', 'Where budget is wasted', 'Creatives and audiences', 'Tracking: pixel and links']
-      : ['Your website and booking path', 'Your social profiles', "What your competitors' ads say", '3 quick wins to start with']
+    const checks = !ans.ads ? [U.doc.none] : ans.ads.running ? U.doc.running : U.doc.fresh
     doc.querySelector('.doc-checks').innerHTML = checks.map((c) => `<li>${c}</li>`).join('')
     const tip = doc.querySelector('.doc-tip')
     tip.hidden = !ans.problem?.tip
     tip.querySelector('p').textContent = ans.problem?.tip ?? ''
     const pct = done ? 100 : Math.round((step / total) * 100)
-    doc.querySelector('.doc-eta span').textContent = done ? 'report on its way' : 'report ready'
+    doc.querySelector('.doc-eta span').textContent = done ? U.doc.sent : U.doc.ready
     doc.querySelector('.doc-pct').textContent = `${pct}%`
     doc.querySelector('.doc-meter i').style.width = `${pct}%`
     if (stops.length) measure()
@@ -644,17 +652,17 @@ function quiz() {
   q('.q-back').addEventListener('click', () => { typing = false; error = ''; step--; render(-1) })
   file.addEventListener('change', () => {
     const f = file.files[0]
-    error = !f ? '' : !/\.(png|jpe?g|webp|csv)$/i.test(f.name) ? 'Please add a PNG or JPG screenshot, or a CSV file.' : f.size > 10e6 ? 'That file is over 10 MB. Try a smaller screenshot.' : ''
+    error = !f ? '' : !/\.(png|jpe?g|webp|csv)$/i.test(f.name) ? U.q.badType : f.size > 10e6 ? U.q.tooBig : ''
     if (error) file.value = ''
     render()
   })
   form.addEventListener('submit', (e) => {
     if (form.elements._honey.value) return e.preventDefault()
-    form.querySelectorAll('[data-answer]').forEach((i) => { const a = ans[i.dataset.answer]; i.value = a ? text(a) : '-' })
+    form.querySelectorAll('[data-answer]').forEach((i) => { const a = ans[i.dataset.answer]; i.value = a ? (a.text ?? english(i.dataset.answer, a)) : '-' })
     form.elements['Past results'].value = file.files[0] ? `attached: ${file.files[0].name}` : ans.ads?.running ? 'skipped' : '-'
     const picks = Q.filter((x) => ans[x.id]).map((x) => `&${x.id}=${x.options.findIndex((o) => o.l === ans[x.id].l)}`).join('')
-    form.elements._next.value = `${location.origin}${location.pathname}?report=sent${picks}#free-report`
-    form.querySelector('[type=submit]').textContent = 'Sending…'
+    form.elements._next.value = `${location.origin}${location.pathname}?report=sent&lang=${C.lang}${picks}#free-report`
+    form.querySelector('[type=submit]').textContent = U.q.sending
   })
   render()
 }
