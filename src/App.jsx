@@ -15,11 +15,11 @@ function useT() {
 // Logos only, no case studies. Files are one-colour transparent PNGs (originals in private/logo-originals).
 // `ratio` = width / height; logos are sized so each covers the same area.
 const clients = [
-  { name: 'VDerm', src: '/logos/vderm-mono.png', ratio: 2.83 },
-  { name: 'Detski Box', src: '/logos/detski-box-mono.png', ratio: 2.08 },
-  { name: 'Nerone Studio', src: '/logos/nerone-mono.png', ratio: 8.96 },
-  { name: 'iZone Refurbished', src: '/logos/izone-mono.png', ratio: 0.94 },
-  { name: 'Chochko Bochko', src: '/logos/chochko-bochko-mono.png', ratio: 1.14 },
+  { name: 'VDerm', src: 'logos/vderm-mono.png', ratio: 2.83 },
+  { name: 'Detski Box', src: 'logos/detski-box-mono.png', ratio: 2.08 },
+  { name: 'Nerone Studio', src: 'logos/nerone-mono.png', ratio: 8.96 },
+  { name: 'iZone Refurbished', src: 'logos/izone-mono.png', ratio: 0.94 },
+  { name: 'Chochko Bochko', src: 'logos/chochko-bochko-mono.png', ratio: 1.14 },
   // Sweet Boys Club: add here once the logo file arrives.
 ]
 
@@ -167,10 +167,10 @@ const services = [
 // Real Ads Manager crops: numbers only, no client/campaign names, dates or account info.
 // Originals live in private/ (never deployed); regenerate crops from there.
 const proof = [
-  { src: '/proof/roas.png', caption: ['Up to 70× return on ad spend', 'До 70× възвръщаемост на рекламния бюджет'] },
-  { src: '/proof/purchases.png', caption: ['Up to 13.4× ROAS on product campaigns', 'До 13.4× ROAS при продуктови кампании'] },
-  { src: '/proof/traffic.png', caption: ['69,000+ link clicks at $0.17 each', '69 000+ клика по $0.17 всеки'] },
-  { src: '/proof/ads.png', caption: ['136 sales from a single ad', '136 продажби от една реклама'] },
+  { src: 'proof/roas.png', caption: ['Up to 70× return on ad spend', 'До 70× възвръщаемост на рекламния бюджет'] },
+  { src: 'proof/purchases.png', caption: ['Up to 13.4× ROAS on product campaigns', 'До 13.4× ROAS при продуктови кампании'] },
+  { src: 'proof/traffic.png', caption: ['69,000+ link clicks at $0.17 each', '69 000+ клика по $0.17 всеки'] },
+  { src: 'proof/ads.png', caption: ['136 sales from a single ad', '136 продажби от една реклама'] },
 ]
 
 // What we'd do for each industry. Plans, not claimed results.
@@ -1018,7 +1018,7 @@ export default function App() {
       <header className={`nav${menuOpen ? ' nav-open' : ''}`}>
         <div className="container nav-inner">
           <a href="#top" aria-label={t('IX Media home', 'IX Media начало')}>
-            <img src="/logos/ixmedia-wordmark.svg" alt="IX Media" className="nav-logo" />
+            <img src="logos/ixmedia-wordmark.svg" alt="IX Media" className="nav-logo" />
           </a>
           {/* Phones: links open as a dropdown; any tap on a link closes it */}
           <nav id="main-nav" className="nav-links" aria-label={t('Main', 'Основно меню')} onClick={() => setMenuOpen(false)}>
@@ -1247,7 +1247,7 @@ export default function App() {
 
       <footer className="footer">
         <div className="container footer-inner">
-          <img src="/logos/ixmedia-blue.svg" alt="IX Media" className="footer-logo" />
+          <img src="logos/ixmedia-blue.svg" alt="IX Media" className="footer-logo" />
           <p>© {new Date().getFullYear()} IX Media.</p>
           <div className="footer-links">
             <a href={`mailto:${EMAIL}`}>{t('Email', 'Имейл')}</a>
