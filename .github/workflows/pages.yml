@@ -1,0 +1,56 @@
+# Publishes both versions to GitHub Pages:
+#   /          the live version: classic or film, set by the LIVE repository variable
+#   /classic/  the current website (main branch)
+#   /film/     the film demo (film-demo branch)
+# To switch versions, set the LIVE variable to classic or film, then run this workflow.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      LIVE: ${{ vars.LIVE || 'classic' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/checkout@v4
+        with: { ref: film-demo, path: film-src }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx vite build --base ./
+      - name: Assemble site
+        run: |
+          case "$LIVE" in classic|film) ;; *) echo "LIVE must be classic or film, not '$LIVE'"; exit 1;; esac
+          mkdir -p _site
+          cp -R dist _site/classic
+          cp -R film-src/demos/final _site/film
+          rm -f _site/film/README.md
+          cp -R _site/$LIVE/. _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
